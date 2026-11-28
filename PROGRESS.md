@@ -1,6 +1,6 @@
 # Progress
 - Done: Phase 1 app; Phase 2 wiring (flag agent_view, metric follow_up_sent, experiment 1669 RUNNING, SDK + visitor ID).
-- Current: Phase 2 checkpoint (user loads app, acts, confirms event in Flagsmith).
+- Current: Phase 3: simulation done (320 sim visitors), deploy to Vercel next.
 - Open: Phase 3 sim script, deploy (Vercel; set VITE_FLAGSMITH_ENV_KEY there), results screenshots.
 - Keys: env key in .env (gitignored); .env.example shows the name.
 - Flagsmith: project 56941, env bVEsdkTaeEuF5VhJnYfKwH, flag id 308113, metric 1707, experiment 1669.
