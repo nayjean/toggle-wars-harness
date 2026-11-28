@@ -2,8 +2,6 @@ import { useEffect, useState } from "react";
 import { script } from "./script.js";
 import * as ev from "./events.js";
 
-// Phase 1: hardcoded. Phase 2 replaces this with the Flagsmith flag.
-const view = "A";
 
 function Chat({ messages, steps, done, onSend, onThumb }) {
   const [text, setText] = useState("");
@@ -37,7 +35,15 @@ function Chat({ messages, steps, done, onSend, onThumb }) {
   );
 }
 
+// The view comes from the Flagsmith flag. Visitors never choose it.
 export default function App() {
+  const [view, setView] = useState(null);
+  useEffect(() => { ev.loadView().then(setView); }, []);
+  if (!view) return <div className="app" style={{ padding: 16 }}>Loading...</div>;
+  return <Experiment view={view} />;
+}
+
+function Experiment({ view }) {
   const [stepCount, setStepCount] = useState(0);
   const [showCode, setShowCode] = useState(view === "A");
   const [messages, setMessages] = useState([{ role: "user", text: script.userPrompt }]);
