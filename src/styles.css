@@ -1,0 +1,17 @@
+body { margin: 0; font-family: system-ui, sans-serif; background: #0f1115; color: #e6e6e6; }
+.app { height: 100vh; display: flex; }
+.app.single { flex-direction: column; max-width: 640px; margin: 0 auto; }
+.chat { flex: 1; display: flex; flex-direction: column; min-width: 0; padding: 12px; }
+.msgs { flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 8px; }
+.msg { padding: 8px 12px; border-radius: 8px; max-width: 85%; }
+.msg.user { background: #2b5cff; align-self: flex-end; }
+.msg.agent { background: #23272f; }
+.msg.thinking { color: #9aa3b2; font-style: italic; }
+.input { display: flex; gap: 8px; margin-top: 8px; }
+.input input { flex: 1; padding: 8px; border-radius: 6px; border: 1px solid #333; background: #1a1d24; color: inherit; }
+button { padding: 8px 12px; border: 0; border-radius: 6px; background: #2b5cff; color: #fff; cursor: pointer; }
+.thumbs button { background: #23272f; margin-right: 6px; }
+.console { flex: 1; margin: 0; padding: 16px; background: #0a0c10; color: #7ee787; overflow: auto; font-size: 13px; }
+.show { margin: 8px 12px; align-self: flex-start; }
+.reveal { padding: 0 12px 12px; }
+.reveal .console { border-radius: 8px; max-height: 40vh; }
