@@ -15,3 +15,6 @@ button { padding: 8px 12px; border: 0; border-radius: 6px; background: #2b5cff; 
 .show { margin: 8px 12px; align-self: flex-start; }
 .reveal { padding: 0 12px 12px; }
 .reveal .console { border-radius: 8px; max-height: 40vh; }
+.thumbs button.picked { background: #2b5cff; }
+.thumbs button:disabled:not(.picked) { opacity: 0.4; cursor: default; }
+.thanks { color: #9aa3b2; font-size: 13px; }

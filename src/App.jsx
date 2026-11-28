@@ -5,6 +5,7 @@ import * as ev from "./events.js";
 
 function Chat({ messages, steps, done, onSend, onThumb }) {
   const [text, setText] = useState("");
+  const [vote, setVote] = useState(null);
   const send = () => {
     if (!text.trim()) return;
     onSend(text);
@@ -13,16 +14,20 @@ function Chat({ messages, steps, done, onSend, onThumb }) {
   return (
     <div className="chat">
       <div className="msgs">
-        {messages.map((m, i) => (
-          <div key={i} className={"msg " + m.role}>{m.text}</div>
-        ))}
+        <div className="msg user">{messages[0].text}</div>
         {steps.map((s, i) => (
           <div key={i} className="msg thinking">💭 {s}</div>
         ))}
+        {messages.slice(1).map((m, i) => (
+          <div key={i} className={"msg " + m.role}>{m.text}</div>
+        ))}
         {done && (
           <div className="thumbs">
-            <button onClick={() => onThumb(true)}>👍</button>
-            <button onClick={() => onThumb(false)}>👎</button>
+            <button className={vote === "up" ? "picked" : ""} disabled={!!vote}
+              onClick={() => { setVote("up"); onThumb(true); }}>👍</button>
+            <button className={vote === "down" ? "picked" : ""} disabled={!!vote}
+              onClick={() => { setVote("down"); onThumb(false); }}>👎</button>
+            {vote && <span className="thanks"> Thanks for the feedback!</span>}
           </div>
         )}
       </div>
